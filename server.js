@@ -5,6 +5,7 @@ const cors = require('cors');
 require('dotenv').config();
 
 const organizationRoutes = require('./routes/organizationRoutes');
+const Organization = require('./models/organization');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -43,7 +44,17 @@ app.use((err, req, res, next) => {
 // устанавливается, поэтому сервер можно запускать сразу.
 mongoose
     .connect(MONGO_URI, { serverSelectionTimeoutMS: 10000 })
-    .then(() => console.log('MongoDB подключена'))
+    .then(async () => {
+        console.log('MongoDB подключена');
+        // пустая база заполняется демо-данными, чтобы сайт сразу было что показать
+        if (process.env.SEED_ON_EMPTY !== 'false' && (await Organization.estimatedDocumentCount()) === 0) {
+            // upsert по названию: безопасно, даже если несколько экземпляров стартуют одновременно
+            await Organization.bulkWrite(require('./scripts/demo-data').map((org) => ({
+                updateOne: { filter: { name: org.name }, update: { $setOnInsert: org }, upsert: true }
+            })));
+            console.log('База была пустой: добавлены демо-данные');
+        }
+    })
     .catch((err) => {
         console.error('Ошибка подключения к MongoDB:', err.message);
         if (!serverlessEnv) process.exit(1);

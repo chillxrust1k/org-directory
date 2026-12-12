@@ -90,7 +90,7 @@
 1. В [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) создайте бесплатный кластер M0 и пользователя базы данных, в Network Access добавьте адрес `0.0.0.0/0`. Скопируйте строку подключения и допишите имя базы: `.../org_db?retryWrites=true&w=majority`.
 2. В [Netlify](https://www.netlify.com) выберите **Add new site → Import an existing project → GitHub** и этот репозиторий. Настройки берутся из `netlify.toml`: страница раздаётся из `public/`, а API работает как serverless-функция `netlify/functions/api.js`.
 3. Добавьте переменную окружения `MONGO_URI` (Site configuration → Environment variables) и запустите деплой.
-4. Чтобы заполнить базу демо-данными, локально укажите в `.env` строку подключения Atlas и выполните `npm run seed`.
+4. При первом запуске пустая база автоматически заполняется демо-данными (отключается переменной `SEED_ON_EMPTY=false`).
 
 Приложение также готово к деплою на Vercel (`server.js` экспортирует Express-приложение) и на Render (`render.yaml`).
 
