@@ -37,6 +37,8 @@
 ├── middleware/validate.js            # валидация входных данных
 ├── scripts/seed.js                   # демо-данные
 ├── public/                           # клиент (index.html, app.js, style.css)
+├── netlify/functions/api.js          # API как serverless-функция для Netlify
+├── netlify.toml                      # настройки деплоя на Netlify
 └── render.yaml                       # настройки деплоя на Render
 ```
 
@@ -83,14 +85,14 @@
 { "message": "Проверьте поля формы", "errors": { "name": "Название не короче 2 символов" } }
 ```
 
-## Деплой (Vercel + MongoDB Atlas)
+## Деплой (Netlify + MongoDB Atlas)
 
 1. В [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) создайте бесплатный кластер M0 и пользователя базы данных, в Network Access добавьте адрес `0.0.0.0/0`. Скопируйте строку подключения и допишите имя базы: `.../org_db?retryWrites=true&w=majority`.
-2. В [Vercel](https://vercel.com) нажмите **Add New → Project** и импортируйте этот репозиторий. Express определяется автоматически: `server.js` экспортирует приложение, а статика из `public/` раздаётся через CDN.
-3. В **Environment Variables** добавьте `MONGO_URI` со строкой из Atlas и нажмите **Deploy**.
+2. В [Netlify](https://www.netlify.com) выберите **Add new site → Import an existing project → GitHub** и этот репозиторий. Настройки берутся из `netlify.toml`: страница раздаётся из `public/`, а API работает как serverless-функция `netlify/functions/api.js`.
+3. Добавьте переменную окружения `MONGO_URI` (Site configuration → Environment variables) и запустите деплой.
 4. Чтобы заполнить базу демо-данными, локально укажите в `.env` строку подключения Atlas и выполните `npm run seed`.
 
-Также в репозитории есть `render.yaml` для деплоя на [Render](https://render.com) (New → Blueprint).
+Приложение также готово к деплою на Vercel (`server.js` экспортирует Express-приложение) и на Render (`render.yaml`).
 
 ## Лицензия
 

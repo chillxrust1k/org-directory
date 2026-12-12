@@ -8,6 +8,7 @@ const organizationRoutes = require('./routes/organizationRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const serverlessEnv = process.env.NETLIFY || process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/org_db';
 
 app.disable('x-powered-by');
@@ -45,11 +46,11 @@ mongoose
     .then(() => console.log('MongoDB подключена'))
     .catch((err) => {
         console.error('Ошибка подключения к MongoDB:', err.message);
-        if (!process.env.VERCEL) process.exit(1);
+        if (!serverlessEnv) process.exit(1);
     });
 
-// На Vercel приложение запускается как serverless-функция, listen не нужен
-if (!process.env.VERCEL) {
+// На Netlify/Vercel приложение работает как serverless-функция, listen не нужен
+if (!serverlessEnv) {
     app.listen(PORT, () => console.log(`Сервер запущен: http://localhost:${PORT}`));
 }
 
