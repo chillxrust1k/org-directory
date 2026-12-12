@@ -83,14 +83,14 @@
 { "message": "Проверьте поля формы", "errors": { "name": "Название не короче 2 символов" } }
 ```
 
-## Деплой (Render + MongoDB Atlas)
+## Деплой (Vercel + MongoDB Atlas)
 
-1. В [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) создайте бесплатный кластер M0, пользователя базы данных и разрешите доступ с адреса `0.0.0.0/0` (Network Access). Скопируйте строку подключения и допишите имя базы: `.../org_db?retryWrites=true&w=majority`.
-2. В [Render](https://render.com) выберите **New → Blueprint** и укажите этот репозиторий — настройки возьмутся из `render.yaml`. Либо **New → Web Service** с командами `npm install` и `npm start`.
-3. В переменных окружения сервиса укажите `MONGO_URI` (строка из Atlas).
-4. После деплоя, чтобы заполнить базу демо-данными, локально выполните `npm run seed`, указав в `.env` строку подключения Atlas.
+1. В [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) создайте бесплатный кластер M0 и пользователя базы данных, в Network Access добавьте адрес `0.0.0.0/0`. Скопируйте строку подключения и допишите имя базы: `.../org_db?retryWrites=true&w=majority`.
+2. В [Vercel](https://vercel.com) нажмите **Add New → Project** и импортируйте этот репозиторий. Express определяется автоматически: `server.js` экспортирует приложение, а статика из `public/` раздаётся через CDN.
+3. В **Environment Variables** добавьте `MONGO_URI` со строкой из Atlas и нажмите **Deploy**.
+4. Чтобы заполнить базу демо-данными, локально укажите в `.env` строку подключения Atlas и выполните `npm run seed`.
 
-> На бесплатном тарифе Render сервис «засыпает» без запросов, поэтому первое открытие может занять до минуты.
+Также в репозитории есть `render.yaml` для деплоя на [Render](https://render.com) (New → Blueprint).
 
 ## Лицензия
 

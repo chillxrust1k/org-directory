@@ -38,13 +38,19 @@ app.use((err, req, res, next) => {
     res.status(500).json({ message: 'Внутренняя ошибка сервера' });
 });
 
+// Подключение к MongoDB. Mongoose буферизует запросы, пока соединение
+// устанавливается, поэтому сервер можно запускать сразу.
 mongoose
     .connect(MONGO_URI, { serverSelectionTimeoutMS: 10000 })
-    .then(() => {
-        console.log('MongoDB подключена');
-        app.listen(PORT, () => console.log(`Сервер запущен: http://localhost:${PORT}`));
-    })
+    .then(() => console.log('MongoDB подключена'))
     .catch((err) => {
         console.error('Ошибка подключения к MongoDB:', err.message);
-        process.exit(1);
+        if (!process.env.VERCEL) process.exit(1);
     });
+
+// На Vercel приложение запускается как serverless-функция, listen не нужен
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => console.log(`Сервер запущен: http://localhost:${PORT}`));
+}
+
+module.exports = app;
